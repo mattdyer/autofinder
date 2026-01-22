@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoFinder</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>AutoFinder</h1>
+            <p class="subtitle">Word & Phrase Alert</p>
+        </header>
+        
+        <main>
+            <!-- Add word section -->
+            <section class="add-section">
+                <div class="input-group">
+                    <input 
+                        type="text" 
+                        id="wordInput" 
+                        placeholder="Enter word or phrase..."
+                        maxlength="100"
+                        autocomplete="off"
+                    >
+                    <button id="addButton" type="button">
+                        <span class="add-icon">+</span>
+                        Add
+                    </button>
+                </div>
+                <div id="errorMessage" class="error-message"></div>
+            </section>
+            
+            <!-- Word list section -->
+            <section class="list-section">
+                <div class="list-header">
+                    <h2>Watch List</h2>
+                    <div class="list-controls">
+                        <span id="wordCount" class="word-count">0 words</span>
+                        <button id="clearAllButton" type="button" class="clear-button" hidden>
+                            Clear All
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="wordListContainer" class="word-list-container">
+                    <div id="emptyState" class="empty-state">
+                        <div class="empty-icon">🔍</div>
+                        <p>No words or phrases added yet</p>
+                        <p class="empty-subtitle">Add words above to start monitoring pages</p>
+                    </div>
+                    
+                    <ul id="wordList" class="word-list" hidden>
+                    </ul>
+                </div>
+            </section>
+            
+            <!-- Current matches section -->
+            <section class="matches-section">
+                <div class="matches-header">
+                    <h2>Current Page Matches</h2>
+                    <span id="matchCount" class="match-count">0 matches</span>
+                </div>
+                
+                <div id="matchesContainer" class="matches-container">
+                    <div id="noMatchesState" class="no-matches-state">
+                        <div class="no-matches-icon">✓</div>
+                        <p>No matches found on this page</p>
+                    </div>
+                    
+                    <ul id="matchesList" class="matches-list" hidden>
+                    </ul>
+                </div>
+            </section>
+            
+            <!-- Status section -->
+            <section class="status-section">
+                <div id="statusMessage" class="status-message">
+                    Ready to monitor pages
+                </div>
+            </section>
+        </main>
+        
+        <footer>
+            <div class="footer-links">
+                <button id="exportButton" type="button" class="link-button" hidden>
+                    Export
+                </button>
+                <span class="separator">•</span>
+                <button id="importButton" type="button" class="link-button" hidden>
+                    Import
+                </button>
+            </div>
+            <input type="file" id="importFile" accept=".json" style="display: none;">
+        </footer>
+    </div>
+    
+    <script src="popup.js"></script>
+</body>
+</html>
